@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ፊልጵስዩስ — የ40 ቀናት ጥናት</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic:wght@500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loadingScreen" class="loading-screen">
+  <div class="seal">
+    <svg viewBox="0 0 100 100" width="56" height="56">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M32 54 L45 66 L70 36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <p class="loading-text">ደብዳቤው እየተከፈተ ነው…</p>
+</div>
+
+<div id="app" class="app hidden">
+
+  <header class="topbar">
+    <span id="dayDisplay" class="day-pill">ቀን 1</span>
+    <span id="statusNote" class="status-note"></span>
+  </header>
+
+  <main class="content">
+
+    <section class="hero">
+      <p class="eyebrow" id="studyDisplay">ጥናት 1</p>
+      <h1 class="theme-title" id="themeDisplay">በእስር ላይ ሆኖ ደስታ</h1>
+      <p class="passage-pill" id="passageRange"><i class="fas fa-book"></i> ፊልጵስዩስ 1:1-30</p>
+    </section>
+
+    <section class="focus-card">
+      <p class="focus-label" id="focusTitle">መግቢያና ንባብ</p>
+      <p class="focus-prompt" id="focusPrompt">…</p>
+    </section>
+
+    <section class="fields">
+      <label class="field">
+        <span class="field-label"><i class="fas fa-lightbulb"></i> የተረዳሁት ነገር</span>
+        <textarea id="understandingInput" rows="3" placeholder="ከዛሬው ንባብ የተረዱትን ይጻፉ…"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label"><i class="fas fa-quote-right"></i> የግል የቃል ጥናት</span>
+        <textarea id="keyVerseInput" rows="2" placeholder="ለራስዎ የመረጡት ቁልፍ ቁጥር (ባዶ ከተውት የነባሪው ቁጥር ይታያል)…"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label"><i class="fas fa-hands-praying"></i> ጸሎት</span>
+        <textarea id="prayerInput" rows="3" placeholder="ከዚህ ጥናት ተነስተው የሚጸልዩት ጸሎት…"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label"><i class="fas fa-book-open"></i> ማስታወሻ/ማሰላሰያ</span>
+        <textarea id="journalInput" rows="4" placeholder="ሃሳብዎን፣ ጥያቄዎን ወይም ግንዛቤዎን ይመዝግቡ…"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field-label"><i class="fas fa-people-arrows"></i> ማን ጋር ላካፍል</span>
+        <textarea id="shareInput" rows="2" placeholder="ይህን ግንዛቤ ከማን ጋር ማካፈል ይፈልጋሉ?"></textarea>
+      </label>
+    </section>
+
+    <section class="verse-card">
+      <p class="verse-eyebrow"><i class="fas fa-feather"></i> የቃል ጥናት ዛሬ</p>
+      <p class="verse-text" id="memoryVerseDisplay">…</p>
+    </section>
+
+    <section class="progress-section">
+      <h2 class="section-title">ጉዞ</h2>
+      <div id="studySelector" class="chap-selector"></div>
+      <div id="dotsContainer" class="dots-container"></div>
+    </section>
+
+    <section class="summary-box" id="summaryBox">…</section>
+
+  </main>
+
+  <footer class="actions">
+    <button id="resetBtn" type="button" class="btn btn-ghost"><i class="fas fa-rotate-left"></i> አጽዳ</button>
+    <button id="markDoneBtn" type="button" class="btn btn-primary"><i class="far fa-circle"></i> ተጠናቋል</button>
+  </footer>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
